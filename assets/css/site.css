@@ -275,7 +275,7 @@ ul.lead li + li { margin-top: 2px; }
 }
 .intro-text { font-size: clamp(24px, 0.9vw + 13px, 30px); line-height: 1.15; font-weight: 500; letter-spacing: -0.01em; color: var(--ink); }
 .intro-text span { color: #8a8a90; }
-.side__cta { margin-top: 28px; gap: 10px; height: 52px; padding: 0 22px; }
+.side__cta { margin-top: 28px; height: 52px; padding: 0 24px; }
 .side__tags { display: grid; gap: 20px; }
 .side__tags h2 { font-size: 17px; line-height: 1.2; font-weight: 500; margin-bottom: 10px; }
 .tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
