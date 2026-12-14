@@ -234,3 +234,6 @@ ul.lead li + li { margin-top: 2px; }
 @media (max-width: 760px) { .photos { grid-template-columns: 1fr; } }
 .two-up--wide { grid-template-columns: 562fr 758fr; }
 @media (max-width: 860px) { .two-up--wide { grid-template-columns: 1fr; } }
+.about { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); column-gap: 64px; row-gap: 40px; align-items: start; }
+.about__photo { width: 100%; border-radius: var(--radius-l); }
+@media (max-width: 900px) { .about { grid-template-columns: 1fr; } .about__photo { max-width: 420px; order: -1; } }
