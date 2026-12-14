@@ -244,3 +244,12 @@ ul.lead li + li { margin-top: 2px; }
 @media (max-width: 900px) { .about { grid-template-columns: 1fr; } .about__media { max-width: 360px; order: -1; } }
 @media (min-width: 1081px) { .about-text .lead { font-size: 26px; } .about-text .lead + .lead { margin-top: 32px; } .about-text .contact { margin-top: 48px; } }
 
+/* Wireframe with a note on top (note sits above-right, partly outside the screen) */
+.noted { position: relative; width: 100%; aspect-ratio: 467 / 488; }
+.noted__img { position: absolute; left: 0; bottom: 0; width: 94.43%; height: auto; }
+.noted__note { position: absolute; left: 59.74%; top: 0; width: 40.26%; height: auto; }
+/* Usability results: table + session recording side by side */
+.results { display: grid; grid-template-columns: 882fr 358fr; gap: 40px; align-items: start; min-width: 820px; }
+.results img { width: 100%; }
+.pan .results img, .pan--xl .results img { width: 100%; max-width: 100%; }
+@media (max-width: 760px) { .results { min-width: 1000px; } }
