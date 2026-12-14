@@ -239,9 +239,7 @@ ul.lead li + li { margin-top: 2px; }
 .about { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 360px); column-gap: clamp(40px, 5vw, 64px); row-gap: 40px; align-items: start; }
 .about__media { position: relative; }
 .about__photo { width: 100%; border-radius: var(--radius-l); }
-.cursor-tag { position: absolute; top: 19%; left: 10%; color: #ea336b; display: block; width: 120px; height: 70px; pointer-events: none; }
-.cursor-tag__arrow { position: absolute; right: 8px; top: 0; transform: scaleX(1); }
-.cursor-tag__label { position: absolute; left: 0; bottom: 0; background: #ea336b; color: #fff; font-size: 14px; line-height: 20px; font-weight: 500; padding: 6px 16px; border-radius: 8px; }
+.cursor-tag { position: absolute; top: 18%; left: 9%; width: clamp(64px, 6vw, 83px); height: auto; pointer-events: none; }
 .pill--wide { min-width: 200px; }
 @media (max-width: 900px) { .about { grid-template-columns: 1fr; } .about__media { max-width: 360px; order: -1; } }
 @media (min-width: 1081px) { .about-text .lead { font-size: 26px; } .about-text .lead + .lead { margin-top: 32px; } .about-text .contact { margin-top: 48px; } }
