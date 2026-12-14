@@ -221,7 +221,7 @@ ul.lead li + li { margin-top: 2px; }
 .about-text .h2 { margin-bottom: 40px; }
 
 /* ---------- Savings case ---------- */
-.shot--pink { background: var(--pink); }
+.shot--pink { background: var(--pink); padding-top: 40px; }
 .card--pink { background: var(--pink); }
 .insights { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .insight { background: var(--surface); border-radius: var(--radius-m); padding: 24px; display: flex; gap: 16px; align-items: flex-start; font-size: 16px; line-height: 1.25; }
