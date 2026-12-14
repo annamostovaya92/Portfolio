@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simplifying doctor’s appointments · Ana Mostovoi</title>
+<meta name="description" content="Case study: redesigning doctor and lab appointments in the Mos.ru app. Product design by Ana Mostovoi.">
+<link rel="canonical" href="https://anamostovoi.com/cases/doctor-appointments/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Simplifying doctor’s appointments · Ana Mostovoi">
+<meta property="og:description" content="Case study: redesigning doctor and lab appointments in the Mos.ru app. Product design by Ana Mostovoi.">
+<meta property="og:url" content="https://anamostovoi.com/cases/doctor-appointments/">
+<meta property="og:image" content="https://anamostovoi.com/cases/doctor-appointments/img/hero.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/img/avatar.webp" type="image/webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../" aria-label="Ana Mostovoi, home">
+      <img class="brand__avatar" src="../../assets/img/avatar.webp" width="48" height="48" alt="">
+      <span>Ana Mostovoi</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a class="pill pill--grey" href="../../#projects">Projects</a>
+      <a class="pill pill--grey" href="../../about/">About</a>
+      <a class="pill pill--grey" href="https://drive.google.com/file/d/1C9FDcCeuTMWQ0OmF4zDdGE2wpcg3jE8z/view" target="_blank" rel="noopener">Resume</a>
+      <a class="pill pill--accent" href="#contact">Let’s connect</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+
+
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="case-title">
+      <h1 id="case-title" class="sr-only">Simplifying doctor’s appointments</h1>
+      <div class="shot reveal">
+        <img src="img/hero.webp" width="2720" height="1636" alt="Four screens of the redesigned Mos.ru medical app: Health home, Choose a doctor, Select date and time, and the appointment confirmation" fetchpriority="high">
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="section split" aria-labelledby="about-title">
+      <div class="split__main">
+        <h2 id="about-title" class="h2">About</h2>
+        <p class="lead" style="margin-top:40px">Mos.ru is the official portal of the Moscow City Government. On it you can get state services, find out city news, check fines, make an appointment with a doctor, pay for utilities, draw up documents and much more. In 6 months, we redesigned the basic scenario of user appointments in public clinics and added new functionality based on the users’ needs.</p>
+        <div class="stats">
+          <div class="stat"><span class="stat__value">5,7 mln</span><span class="stat__label">users</span></div>
+          <div class="stat"><span class="stat__value">500,000</span><span class="stat__label">people use it every day</span></div>
+          <div class="stat"><span class="stat__value">40+ mln</span><span class="stat__label">appointments per year</span></div>
+        </div>
+      </div>
+      <aside class="facts">
+        <div>
+          <h3>Team</h3>
+          <ul><li>1 product manager</li><li>1 product designer</li><li>2 engineers</li></ul>
+        </div>
+        <div>
+          <h3>Responsibilities</h3>
+          <ul><li>Discovery &amp; research</li><li>Customer journey mapping</li><li>User flows</li><li>Visual design &amp; prototyping</li><li>User testing</li><li>Design delivery</li></ul>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Problem definition -->
+    <section class="section stack-40" aria-labelledby="problem-title">
+      <h2 id="problem-title" class="h2">Problem definition</h2>
+      <div class="split">
+        <div class="split__main">
+          <p class="lead">To find information about doctors, <span class="semi">users spent about 10-15 minutes</span>. They had to search the information on external sites.</p>
+          <p class="lead lead--ink">Also, there was no functionality in the app to allow users to make an appointment for labs. Waiting time on the phone line for appointments for tests was <span class="semi">about 20 minutes.</span></p>
+        </div>
+        <div class="stat stat--r24 reveal">
+          <span class="stat__value">30-35 minutes</span>
+          <span class="stat__label">to book an appointment with a doctor or labs</span>
+        </div>
+      </div>
+      <figure class="card reveal">
+        <div class="pan pan--xl">
+          <img class="zoomable" src="img/competitors.webp" width="2593" height="974" alt="Eleven screens of the initial Mos.ru appointment interface" loading="lazy">
+        </div>
+        <p class="pan-hint">Swipe to see more →</p>
+        <figcaption class="card__label card__label--after">Initial Mos.ru interface</figcaption>
+      </figure>
+    </section>
+
+    <!-- Discovery -->
+    <section class="section stack-40" aria-labelledby="discovery-title">
+      <h2 id="discovery-title" class="h2">Discovery</h2>
+      <div class="narrow">
+        <p class="lead">We invited 15 people for an interview to find out how they book, reschedule and track a doctor’s visit. Based on the interviews, we constructed a user persona and identified the main difficulties faced by users.</p>
+        <p class="lead"><strong>Insights:</strong></p>
+        <ul class="lead">
+          <li>it is impossible to find information about the doctor in the app</li>
+          <li>it is impossible to make an appointment for a test through the app</li>
+          <li>referrals for labs and lab results are only available in paper form and can be lost</li>
+          <li>it is difficult to keep track of the expiration date of a referral for labs</li>
+        </ul>
+      </div>
+      <figure class="card reveal">
+        <figcaption class="card__label">User persona</figcaption>
+        <div class="card__media--center">
+          <img class="zoomable" src="img/persona.webp" width="1544" height="1204" alt="User persona: Denis, 36, lawyer from Moscow, married with 2 kids. His goals, what he uses the app for, what he likes and what frustrates him" loading="lazy">
+        </div>
+      </figure>
+      <p class="lead narrow">I used interviews to organize my findings into a customer journey map. CJM allowed me to be in the user’s shoes. It showed where the app needed improvement and started discussions to resolve problems in the user journey.</p>
+      <figure class="card reveal">
+        <figcaption class="card__label">Initial Mos.ru CJM</figcaption>
+        <div class="pan pan--xl">
+          <img class="zoomable" src="img/cjm.webp" width="2566" height="1196" alt="Customer journey map across three stages: making a doctor’s appointment, visiting a doctor, and receiving and storing labs and prescriptions. Rows: actions, goals, problems, emotions, ideas" loading="lazy">
+        </div>
+        <p class="pan-hint">Swipe to see more →</p>
+      </figure>
+    </section>
+
+    <!-- Meaningful questions -->
+    <section class="section stack-40" aria-labelledby="questions-title">
+      <h2 id="questions-title" class="h2">Meaningful questions</h2>
+      <div class="narrow">
+        <p class="lead lead--ink">Through interviews and the cjm we identified 6 critical problems in our app, but we decided to focus on the most painful one – the time. And I asked myself: <span class="semi">“How might we help users spend a lot less time making/tracking doctor’s appointments?”</span></p>
+        <p class="lead lead--ink">We’ve discussed over 10 hypotheses, here are some of them.</p>
+      </div>
+      <div class="hypotheses">
+        <article class="hyp reveal">
+          <span class="hyp__icon"><img src="../../assets/img/help-circle.svg" width="24" height="24" alt=""></span>
+          <div><h3>Hypothesis 1</h3><p>If we add information about doctors in the app, users will be able to find the right doctor faster and reduce the appointment time</p></div>
+        </article>
+        <article class="hyp reveal">
+          <span class="hyp__icon"><img src="../../assets/img/help-circle.svg" width="24" height="24" alt=""></span>
+          <div><h3>Hypothesis 2</h3><p>If we add a section to the app to organize medical history/ tests, it will allow patients to better track their health dynamics and reduce the potential loss of important medical data</p></div>
+        </article>
+        <article class="hyp reveal">
+          <span class="hyp__icon"><img src="../../assets/img/help-circle.svg" width="24" height="24" alt=""></span>
+          <div><h3>Hypothesis 3</h3><p>If the app automatically offers to re-book the same doctor, users will be able to select a time and complete the booking process faster</p></div>
+        </article>
+        <article class="hyp reveal">
+          <span class="hyp__icon"><img src="../../assets/img/help-circle.svg" width="24" height="24" alt=""></span>
+          <div><h3>Hypothesis 4</h3><p>If we show available doctor slots and delays, it will help users choose a less busy doctor or reschedule an appointment, which speeds up decision making</p></div>
+        </article>
+      </div>
+      <p class="lead lead--ink narrow">But unfortunately, we couldn’t do them all at once. So my product manager and I started to prioritize the hypotheses. Together we selected <strong>2 hypotheses</strong> that will directly affect the main metric - <strong>time per task</strong>.</p>
+      <figure class="card reveal">
+        <figcaption class="card__label">The Eisenhower Decision Matrix</figcaption>
+        <div class="pan">
+          <div class="matrix"><img class="zoomable" src="img/matrix.webp" width="1674" height="1046" alt="Eisenhower matrix. Urgent and important: add information and reviews about doctors; add a section to keep post-consultation and test results digitally. Other ideas sorted into less urgent and not important quadrants" loading="lazy"></div>
+        </div>
+      </figure>
+    </section>
+
+    <!-- Building the product -->
+    <section class="section stack-40" aria-labelledby="building-title">
+      <h2 id="building-title" class="h2">Building the product</h2>
+      <p class="lead narrow">I mapped the user flow to understand how he makes an appointment. This helped me to see what branching ways are available and how we can help the user solve their problem in these cases.</p>
+      <figure class="card reveal">
+        <figcaption class="card__label">Making an appointment</figcaption>
+        <div class="pan pan--xl">
+          <img class="zoomable" src="img/userflow.webp" width="2512" height="763" alt="User flow for making an appointment, from login through choosing a doctor and time slot to the success screen, with branches for unavailable slots" loading="lazy">
+        </div>
+        <p class="pan-hint">Swipe to see more →</p>
+      </figure>
+      <p class="lead narrow">After that, I created several user flow sketches to quickly visualize ideas. Here are some of them for the Health cabinet.</p>
+      <div class="shot reveal">
+        <img class="zoomable" src="img/sketches.webp" width="2720" height="1586" alt="Paper sketches of the Health cabinet screens: select date and time, doctor’s profile, appointment details and labs" loading="lazy">
+      </div>
+    </section>
+
+    <!-- Wireframes -->
+    <section class="section stack-40" aria-labelledby="wireframes-title">
+      <h2 id="wireframes-title" class="h2">Wireframes</h2>
+      <p class="lead narrow">I worked with my product team to generate a wide range of ideas and explore multiple possibilities. We developed features that would make it easier and faster for our users to make a doctor’s appointment. But they needed to be tested on users.</p>
+      <div class="shot reveal">
+        <div class="pan pan--xl" style="margin:0;padding:0">
+          <img class="zoomable" src="img/wireframes.webp" width="2720" height="1200" alt="Wireframes of two flows: the doctor’s appointment flow, and prescriptions and test results" loading="lazy">
+        </div>
+      </div>
+      <p class="pan-hint">Swipe to see more →</p>
+    </section>
+
+    <!-- Early designs and usability testing -->
+    <section class="section stack-40" aria-labelledby="testing-title">
+      <h2 id="testing-title" class="h2">Early designs and usability testing</h2>
+      <div class="split">
+        <div class="split__main">
+          <p class="lead lead--ink">Before moving to development, I created a Figma prototype and tested it with 7 users to validate the main hypotheses. We asked them to complete certain things with the prototype and then measured the # of tasks completed successfully.</p>
+          <p class="lead lead--ink">Based on the results of the usability tests, we changed:<br>- visualization of doctor selection screens<br>- date and time selection screens for appointments</p>
+        </div>
+        <aside class="task">
+          <h3>The Task</h3>
+          <p>Try to make an appointment for Masha and Grisha with surgeon Nadopta Irina Nikolaevna for March 26, at 09:00 and 09:12.</p>
+          <a class="pill pill--accent" href="https://www.figma.com/proto/sJtgIjnukncEtlw2hVJekJ/Prototype" target="_blank" rel="noopener">Open prototype</a>
+        </aside>
+      </div>
+      <div class="two-up">
+        <figure class="card reveal">
+          <figcaption class="card__label">The screens we tested with users</figcaption>
+          <div class="card__media" style="--w:517px"><img class="zoomable" src="img/tested.webp" width="1034" height="909" alt="Two prototype screens with orange notes on usability problems: users didn’t notice they could open a doctor’s card, and the time selection area was confusing" loading="lazy"></div>
+        </figure>
+        <figure class="card reveal">
+          <figcaption class="card__label">Changed screens after usability testing</figcaption>
+          <div class="card__media" style="--w:463px"><img class="zoomable" src="img/changed.webp" width="926" height="909" alt="The redesigned Choose a doctor and Select date and time screens" loading="lazy"></div>
+        </figure>
+      </div>
+      <figure class="card reveal">
+        <div class="collage">
+          <div class="collage__board"><img class="zoomable" src="img/testing-board.webp" width="1854" height="1238" alt="Usability test plan table with tasks, hypotheses, questions and results per participant" loading="lazy"></div>
+          <div class="collage__photo"><img class="zoomable" src="img/testing-photo.webp" width="1058" height="1024" alt="A participant completing the prototype tasks on a laptop during a moderated session" loading="lazy"></div>
+        </div>
+        <figcaption class="card__label card__label--after">Moderated usability testing</figcaption>
+      </figure>
+    </section>
+
+    <!-- Visual design -->
+    <section class="section stack-40" aria-labelledby="visual-title">
+      <h2 id="visual-title" class="h2">Visual design</h2>
+      <div class="shot reveal">
+        <img class="zoomable" src="img/ui.webp" width="2720" height="1914" alt="UI kit collage: primary colors Ruby, Healthy Blue and Primary Blue, app icon, buttons, toggles, day cells, service cards and screens" loading="lazy">
+      </div>
+      <figure class="card reveal">
+        <figcaption class="card__label">Referral and tests screens</figcaption>
+        <img class="zoomable" src="img/screens.webp" width="2612" height="1274" alt="Four screens: Health home, Referrals, General blood test and Prescription information" loading="lazy">
+      </figure>
+      <div class="two-up">
+        <figure class="card reveal">
+          <figcaption class="card__label">Choosing a doctor</figcaption>
+          <div class="card__media" style="--w:455px"><img class="zoomable" src="img/choosing.webp" width="910" height="909" alt="Choose a doctor list and a doctor’s profile with reviews" loading="lazy"></div>
+        </figure>
+        <figure class="card reveal">
+          <figcaption class="card__label">Notification</figcaption>
+          <div class="card__media" style="--w:455px"><img class="zoomable" src="img/notification.webp" width="910" height="909" alt="Turning on a notification for a free slot, and the notification date and time settings" loading="lazy"></div>
+        </figure>
+      </div>
+      <figure class="card card--blue reveal">
+        <figcaption class="card__label">Analysis screens</figcaption>
+        <img class="zoomable" src="img/analysis.webp" width="2633" height="1278" alt="Four screens: Medical report, Doctor’s recommendations, and two Analysis screens for a complete blood count" loading="lazy">
+      </figure>
+    </section>
+
+    <!-- Outcomes -->
+    <section class="section narrow" aria-labelledby="outcomes-title">
+      <h2 id="outcomes-title" class="h2">Outcomes</h2>
+      <p class="lead" style="margin-top:40px">We’ve redesigned and launched the flow for booking and tracking doctor’s appointments in 6 months. The latest tests showed great results in the key metric we were tracking — time spent per task. <strong>The time users spent on making a doctor’s appointment was reduced to 5 minutes.</strong> We also managed to <strong>reduce the number of calls to the reception office.</strong> It was a nice achievement for our team.</p>
+      <div class="stats stats--outcomes">
+        <div class="stat stat--r24"><span class="stat__value">5 minutes</span><span class="stat__label">to make an appointment for a doctor or labs</span></div>
+        <div class="stat stat--r24"><span class="stat__value">-30%</span><span class="stat__label">decreased calls to the receptionist office</span></div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="site-footer" id="contact">
+  <div class="wrap">
+    <h2 class="h2">Let’s connect!</h2>
+    <p class="lead">looking forward to discussing your project ideas and working together 😊</p>
+    <div class="contact">
+      <a class="pill pill--outline-accent" href="mailto:anja.mostovaya@gmail.com">anja.mostovaya@gmail.com</a>
+      <a class="pill pill--outline" href="https://www.linkedin.com/in/ana-mostovoi/" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+</footer>
+
+<script src="../../assets/js/site.js" defer></script>
+</body>
+</html>
