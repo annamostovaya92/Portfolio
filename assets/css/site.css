@@ -253,3 +253,6 @@ ul.lead li + li { margin-top: 2px; }
 .results img { width: 100%; }
 .pan .results img, .pan--xl .results img { width: 100%; max-width: 100%; }
 @media (max-width: 760px) { .results { min-width: 1000px; } }
+.two-up .card__media .noted { width: min(100%, var(--w)); }
+.two-up .card__media .noted__img { width: 94.43%; }
+.two-up .card__media .noted__note { width: 40.26%; }
