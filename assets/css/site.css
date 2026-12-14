@@ -212,7 +212,7 @@ ul.lead li + li { margin-top: 2px; }
 .project--blue { background: var(--blue); color: #fff; }
 .project--pink { background: var(--pink); color: var(--ink); }
 .project h2 { font-size: var(--h2); line-height: 1.07; font-weight: 500; letter-spacing: -0.01em; }
-.project__media { margin-top: clamp(24px, 3vw, 32px); }
+.project__media { margin-top: 32px; }
 .project--blue .project__media { margin-left: calc(-1 * clamp(16px, 3vw, 40px)); margin-right: calc(-1 * clamp(16px, 3vw, 40px)); }
 .project--blue .project__media img { display: block; }
 .project--pink .project__media { margin-left: calc(-1 * clamp(16px, 3vw, 40px)); margin-right: calc(-1 * clamp(16px, 3vw, 40px)); }
