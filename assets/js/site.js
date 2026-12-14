@@ -1,13 +1,37 @@
-// Fade sections in as they scroll into view
+// Scroll animation, same as the Tilda site: every block fades in and rises 100px,
+// 1s, cubic-bezier(.19,1,.22,1), each block on its own when it enters the screen.
+// Like Tilda's default, it runs on screens 980px and wider only.
 (function () {
-  var items = document.querySelectorAll('.reveal');
-  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  // Only items below the first screen get hidden and animated; everything visible on load stays put
-  items.forEach(function (el) { if (el.getBoundingClientRect().top > window.innerHeight) el.classList.add('is-armed'); });
+  if (!('IntersectionObserver' in window)) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!matchMedia('(min-width: 980px)').matches) return;
+  var selector = [
+    '.reveal', 'main h1:not(.sr-only)', 'main h2', 'main h3', 'main p', 'main ul', 'main ol',
+    'main .stat', 'main figure', 'main .shot', 'main .hyp', 'main .project', 'main img', 'main .contact',
+    '.site-footer h2', '.site-footer p', '.site-footer .contact'
+  ].join(',');
+  var picked = Array.prototype.slice.call(document.querySelectorAll(selector));
+  // Animate the outer block only, never a block inside one that already moves
+  var items = picked.filter(function (el) {
+    if (!el.getClientRects().length) return false; // hidden on this screen size
+    for (var p = el.parentElement; p; p = p.parentElement) if (picked.indexOf(p) !== -1) return false;
+    return true;
+  });
+  items.forEach(function (el) { el.classList.add('reveal', 'is-armed'); });
+  // When the block has arrived, drop the animation classes so its own hover effects work again
+  function done(e) {
+    if (e.target !== e.currentTarget || e.propertyName !== 'transform') return;
+    e.currentTarget.classList.remove('is-armed', 'is-in');
+    e.currentTarget.removeEventListener('transitionend', done);
+  }
+  items.forEach(function (el) { el.addEventListener('transitionend', done); });
   var io = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
-  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
-  items.forEach(function (el) { if (el.classList.contains('is-armed')) io.observe(el); });
+  }, { threshold: 0 }); // the block is drawn 100px lower while hidden, so it starts once its real place is ~100px into the screen
+  // Wait one frame so the hidden state is painted before the first blocks start moving
+  requestAnimationFrame(function () { requestAnimationFrame(function () {
+    items.forEach(function (el) { io.observe(el); });
+  }); });
 })();
 
 

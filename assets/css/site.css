@@ -183,8 +183,9 @@ ul.lead li + li { margin-top: 2px; }
 .site-footer .lead { margin-top: 16px; }
 
 /* ---------- Motion ---------- */
-.reveal { transition: opacity .7s ease, transform .7s cubic-bezier(.2, .7, .2, 1); }
-.reveal.is-armed { opacity: 0; transform: translateY(24px); }
+/* Matches Tilda "fadeinup": 1s, 100px, cubic-bezier(.19,1,.22,1) */
+.reveal { transition: opacity 1s cubic-bezier(.19, 1, .22, 1), transform 1s cubic-bezier(.19, 1, .22, 1); backface-visibility: hidden; }
+.reveal.is-armed { opacity: 0; transform: translateY(100px); }
 .reveal.is-armed.is-in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
