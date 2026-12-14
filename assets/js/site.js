@@ -59,3 +59,20 @@
   box.addEventListener('click', close);
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && box.classList.contains('is-open')) close(); });
 })();
+
+
+// Mobile menu: burger opens the panel with links, cross / Escape / a link closes it
+(function () {
+  var header = document.querySelector('.site-header');
+  var btn = header && header.querySelector('.menu-btn');
+  if (!btn) return;
+  function set(open) {
+    header.classList.toggle('is-open', open);
+    btn.setAttribute('aria-expanded', String(open));
+    btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  }
+  btn.addEventListener('click', function () { set(btn.getAttribute('aria-expanded') !== 'true'); });
+  header.querySelectorAll('.nav a').forEach(function (a) { a.addEventListener('click', function () { set(false); }); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && header.classList.contains('is-open')) { set(false); btn.focus(); } });
+  matchMedia('(min-width: 761px)').addEventListener('change', function (m) { if (m.matches) set(false); });
+})();

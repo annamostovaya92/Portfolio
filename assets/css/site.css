@@ -69,12 +69,37 @@ strong { font-weight: 700; }
 .nav a:hover, .nav a[aria-current="page"] { color: var(--ink); }
 .nav a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
 @media (max-width: 1080px) { .bar__role { display: none; } .bar__side { width: auto; } }
+.menu-btn { display: none; }
 @media (max-width: 760px) {
   :root { --bar-h: 60px; }
+  .site-header { position: sticky; }
+  .bar { position: relative; justify-content: space-between; }
   .bar__side { border-right: 0; }
   .brand { font-size: 17px; gap: 8px; padding-right: 0; }
   .brand__avatar { width: 36px; height: 36px; padding: 3px; }
-  .nav { gap: 16px; font-size: 15px; }
+  /* Burger that turns into a cross */
+  .menu-btn { display: grid; place-items: center; width: 60px; height: 100%; margin-right: calc(var(--gutter) - 18px); padding: 0; border: 0; background: none; color: var(--ink); cursor: pointer; }
+  .menu-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: -8px; border-radius: 8px; }
+  .menu-btn__icon, .menu-btn__icon::before, .menu-btn__icon::after { display: block; width: 24px; height: 2px; border-radius: 2px; background: currentColor; transition: transform .25s ease, background-color .25s ease; }
+  .menu-btn__icon { position: relative; }
+  .menu-btn__icon::before, .menu-btn__icon::after { content: ""; position: absolute; left: 0; }
+  .menu-btn__icon::before { transform: translateY(-7px); }
+  .menu-btn__icon::after { transform: translateY(7px); }
+  .menu-btn[aria-expanded="true"] .menu-btn__icon { background: transparent; }
+  .menu-btn[aria-expanded="true"] .menu-btn__icon::before { transform: rotate(45deg); }
+  .menu-btn[aria-expanded="true"] .menu-btn__icon::after { transform: rotate(-45deg); }
+  /* Panel with large links under the bar */
+  .nav {
+    position: absolute; top: 100%; left: 0; right: 0;
+    flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 0;
+    padding: 16px var(--gutter) 32px; background: #fff; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    font-size: 32px; line-height: 1.15; letter-spacing: -0.01em;
+    visibility: hidden; opacity: 0; transform: translateY(-8px);
+    transition: opacity .2s ease, transform .2s ease, visibility 0s linear .2s;
+  }
+  .nav a { color: var(--ink); padding: 16px 0; width: 100%; }
+  .nav a[aria-current="page"] { color: var(--accent); }
+  .site-header.is-open .nav { visibility: visible; opacity: 1; transform: none; transition: opacity .2s ease, transform .2s ease; }
 }
 @media (max-width: 380px) { .brand span { display: none; } }
 
