@@ -150,6 +150,8 @@ ul.lead li + li { margin-top: 2px; }
 /* Wide, detailed diagrams: scroll sideways on small screens instead of shrinking to unreadable */
 .pan { overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: thin; margin: 0 calc(-1 * clamp(16px, 3vw, 40px)); padding: 0 clamp(16px, 3vw, 40px); }
 .pan img { width: 100%; }
+/* The emoji bubbles rise above the screens: pull the picture up so they sit beside the card title */
+@media (min-width: 1360px) { .pan--tips { position: relative; margin-top: calc(10px - 3.64%); } }
 .pan-hint { display: none; margin-top: 12px; font-size: 14px; color: #6b6b6b; }
 @media (max-width: 760px) {
   .pan img { width: 820px; max-width: none; }
