@@ -59,22 +59,18 @@ strong { font-weight: 700; }
   background: #fff; border-bottom: 1px solid var(--line);
 }
 .bar { display: flex; align-items: stretch; height: var(--bar-h); }
-.bar__side { flex: none; width: var(--side); display: flex; align-items: stretch; border-right: 1px solid var(--line); }
+.bar__side { flex: none; display: flex; align-items: stretch; }
 .brand { display: flex; align-items: center; gap: 12px; padding: 0 var(--gutter); font-size: 20px; line-height: 24px; font-weight: 500; white-space: nowrap; }
 .brand__avatar { width: 44px; height: 44px; border-radius: 50%; background: #ffe8f2; padding: 4px; flex: none; }
-.bar__role { margin-left: auto; display: flex; align-items: center; gap: 10px; padding: 0 var(--gutter); border-left: 1px solid var(--line); font-size: 18px; white-space: nowrap; }
-.bar__dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
 .nav { flex: 1; display: flex; align-items: center; justify-content: flex-end; gap: 28px; padding: 0 var(--gutter); font-size: 18px; }
 .nav a { color: #7a7a80; transition: color .2s ease; white-space: nowrap; }
 .nav a:hover, .nav a[aria-current="page"] { color: var(--ink); }
 .nav a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
-@media (max-width: 1080px) { .bar__role { display: none; } .bar__side { width: auto; } }
 .menu-btn { display: none; }
 @media (max-width: 760px) {
   :root { --bar-h: 60px; }
   .site-header { position: sticky; }
   .bar { position: relative; justify-content: space-between; }
-  .bar__side { border-right: 0; }
   .brand { font-size: 17px; gap: 8px; padding-right: 0; }
   .brand__avatar { width: 36px; height: 36px; padding: 3px; }
   /* Burger that turns into a cross */
