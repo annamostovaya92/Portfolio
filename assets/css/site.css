@@ -395,3 +395,11 @@ ul.lead li + li { margin-top: 2px; }
 /* FinTech folder colours taken from Anna's pink folder reference */
 .sf--pink { --bg: #ffdae2; --back: #f9c3d1; --frame: #ffeaf0; }
 .sf--pink .sf__body { background: linear-gradient(180deg, #ffdae2 55%, #fec5d4 100%); }
+/* Softer tab: larger top corner and a rounder S-shaped slope */
+.sf__tab { border-top-left-radius: 24px; }
+.sf__tab::after { width: 46px;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 46 46%27 preserveAspectRatio=%27none%27%3E%3Cpath d=%27M0 0C9 0 13 3 16 10L22 30C26 41 32 46 46 46H0Z%27/%3E%3C/svg%3E");
+          mask-image: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 46 46%27 preserveAspectRatio=%27none%27%3E%3Cpath d=%27M0 0C9 0 13 3 16 10L22 30C26 41 32 46 46 46H0Z%27/%3E%3C/svg%3E"); }
+.sf { --tab-w: 160px; }
+.sf__tab { left: calc(var(--i, 0) * (var(--tab-w) + 40px)); }
+.sf { --r: 22px; }
