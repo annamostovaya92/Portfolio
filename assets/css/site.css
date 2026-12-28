@@ -328,42 +328,52 @@ ul.lead li + li { margin-top: 2px; }
 @media (max-width: 760px) { .brand__avatar { padding: 0; } }
 
 
-/* ---------- Home: cases as chunky folders with sheets inside ---------- */
-.kf { --ease-out: cubic-bezier(0.23, 1, 0.32, 1); --front: #1f66ff; --front-2: #0050f0; --back: #0a44c8; --ink-on: #fff; --muted-on: rgba(255,255,255,.78);
-  position: relative; display: flex; flex-direction: column; padding-top: 132px; border-radius: 28px; }
-.kf--pink { --front: #ffe6e6; --front-2: #ffd9d9; --back: #f4bfc4; --ink-on: var(--ink); --muted-on: #6b5a5d; }
-.kf:focus-visible { outline: 3px solid var(--accent); outline-offset: 6px; }
-/* Back panel */
-.kf__back { position: absolute; top: 64px; right: 0; bottom: 0; left: 0; background: var(--back); border-radius: 24px; }
-/* Sheets that stick out of the folder */
-.kf__sheets { position: absolute; z-index: 1; top: 0; left: 7%; right: 7%; height: 220px; }
-.kf__sheet { position: absolute; top: 16px; width: 36%; aspect-ratio: 4 / 5; padding: 6px; background: #fff; border-radius: 12px; box-shadow: 0 1px 2px rgba(20,20,40,.12), 0 8px 20px rgba(20,20,40,.12); overflow: hidden; transition: transform 320ms var(--ease-out); }
-.kf__sheet img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; border-radius: 7px; }
-.kf__sheet--1 { left: 0; transform: rotate(-7deg); }
-.kf__sheet--2 { left: 32%; top: 0; width: 38%; transform: rotate(1.5deg); z-index: 1; }
-.kf__sheet--3 { right: 0; top: 14px; transform: rotate(6deg); }
-/* Front panel with a tab on the left, joined by a smooth curve */
-.kf__front { position: relative; z-index: 2; flex: 1; display: flex; flex-direction: column; padding: 28px 28px 32px;
-  background: linear-gradient(180deg, var(--front) 0%, var(--front-2) 100%); color: var(--ink-on);
-  border-radius: 0 24px 24px 24px; box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 14px 28px -12px rgba(20,20,60,.35);
-  transform-origin: 50% 100%; transition: transform 320ms var(--ease-out); }
-.kf__front::before { content: ""; position: absolute; left: 0; top: -27px; width: 38%; height: 28px; background: var(--front); border-radius: 20px 0 0 0; box-shadow: inset 0 1px 0 rgba(255,255,255,.35); }
-.kf__front::after { content: ""; position: absolute; left: calc(38% - 1px); top: -27px; width: 44px; height: 28px; background: var(--front);
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 48 31%27 preserveAspectRatio=%27none%27%3E%3Cpath d=%27M0 0C26 0 22 31 48 31H0Z%27/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
-          mask: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 48 31%27 preserveAspectRatio=%27none%27%3E%3Cpath d=%27M0 0C26 0 22 31 48 31H0Z%27/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat; }
-.kf__kind { font-size: 13px; line-height: 16px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--muted-on); }
-.kf__title { margin-top: 10px; font-size: clamp(24px, 1.2vw + 12px, 32px); line-height: 1.1; font-weight: 600; letter-spacing: -0.015em; }
-.kf__outcome { margin-top: 12px; font-size: 16px; line-height: 1.4; color: var(--muted-on); max-width: 520px; }
-/* With a mouse the sheets sit hidden inside the folder and slide out on hover, one after another.
-   On touch screens there is no hover, so the sheets stay visible there. */
+/* ---------- Home: cases as wide folders that stack on scroll ---------- */
+.cases.stack { display: block; padding-top: 40px; padding-bottom: 64px; }
+/* Room below the last folder so it can slide all the way over the one before it and rest there */
+@media (min-width: 761px) { .cases .sf:last-child { margin-bottom: max(0px, calc(100vh - var(--bar-h) - 20px - 46px - clamp(460px, calc(100vh - var(--bar-h) - 150px), 580px) - 64px)); } }
+.sf { --tab-w: 168px; --tab-h: 46px; --r: 28px; --top: calc(var(--bar-h) + 20px);
+  --bg: #eef3ff; --frame: var(--blue);
+  position: sticky; top: var(--top); display: block; padding-top: var(--tab-h); margin-bottom: 32px; }
+.sf--pink { --bg: #fff0f0; --frame: var(--pink); }
+.sf:last-child { margin-bottom: 0; }
+.sf:focus-visible { outline: none; }
+.sf:focus-visible .sf__body { outline: 3px solid var(--accent); outline-offset: 4px; }
+/* The moving part: JS drives its transform while the page scrolls */
+.sf__inner { display: block; position: relative; transform-origin: 50% 0; will-change: transform; }
+/* Tab on top, each folder's tab sits a bit further right so the stacked tabs line up in a row */
+.sf__tab { position: absolute; top: calc(var(--tab-h) * -1 + 1px); left: calc(var(--i, 0) * (var(--tab-w) + 20px)); width: var(--tab-w); height: var(--tab-h);
+  display: flex; align-items: center; justify-content: center; gap: 8px; background: var(--bg); border-radius: 18px 18px 0 0;
+  font-size: 16px; font-weight: 500; color: var(--ink); box-shadow: 0 -1px 0 rgba(20,20,40,.04); }
+.sf__tab::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--frame); }
+.sf--pink .sf__tab::before { background: var(--accent); }
+.sf__body { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: stretch;
+  height: clamp(460px, calc(100vh - var(--bar-h) - 150px), 580px);
+  padding: 40px; background: var(--bg); border-radius: var(--r); overflow: hidden;
+  box-shadow: 0 -10px 30px -18px rgba(20,20,40,.18); }
+.sf[style*="--i:0"] .sf__body { border-top-left-radius: 0; }
+.sf__text { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
+.sf__tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.sf__tags li { background: #fff; border-radius: 10px; padding: 6px 12px; font-size: 14px; line-height: 20px; color: var(--ink); }
+.sf__title { margin-top: 28px; font-size: clamp(26px, 1.3vw + 12px, 36px); line-height: 1.1; font-weight: 500; letter-spacing: -0.015em; color: var(--ink); }
+.sf__desc { margin-top: 16px; font-size: 17px; line-height: 1.45; color: var(--text); max-width: 520px; }
+.sf__results { list-style: none; margin: auto 0 0; padding: 24px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.sf__results li { border: 1.5px solid rgba(20,20,40,.18); border-radius: 12px; padding: 8px 14px; font-size: 15px; line-height: 20px; font-weight: 500; color: var(--ink); }
+.sf__media { position: relative; border-radius: 20px; overflow: hidden; background: var(--frame); }
+.sf__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 500ms var(--ease-out); will-change: transform; }
+.sf--blue .sf__media img { object-position: 22% 50%; }
+.sf--pink .sf__media img { object-position: 50% 50%; }
 @media (hover: hover) and (pointer: fine) {
-  .kf__sheet { transform: translateY(150px) rotate(0deg); transition: transform 240ms var(--ease-out); }
-  .kf:hover .kf__sheet { transition-duration: 420ms; }
-  .kf:hover .kf__sheet--1 { transform: translate(-6px, -6px) rotate(-8deg); }
-  .kf:hover .kf__sheet--2 { transform: translateY(-12px) rotate(1.5deg); transition-delay: 50ms; }
-  .kf:hover .kf__sheet--3 { transform: translate(6px, -4px) rotate(7deg); transition-delay: 100ms; }
-  .kf:hover .kf__front { transform: rotate(-1deg); }
+  .sf:hover .sf__media img { transform: scale(1.03); }
 }
-@media (prefers-reduced-motion: reduce) { .kf__sheet, .kf__front { transition: none; } }
-.cases { padding-top: 56px; }
-@media (max-width: 640px) { .cases { row-gap: 48px; } .kf { padding-top: 120px; } .kf__front { padding: 24px; } }
+@media (max-width: 1180px) {
+  .sf__body { grid-template-columns: 1fr; height: auto; }
+  .sf__media { aspect-ratio: 16 / 10; }
+  .sf__results { margin-top: 0; }
+}
+@media (max-width: 760px) {
+  .sf { position: relative; top: auto; margin-bottom: 40px; --tab-w: 136px; --tab-h: 40px; --r: 22px; }
+  .sf__tab { left: 0; font-size: 15px; }
+  .sf .sf__body { padding: 24px; border-top-left-radius: 0; }
+  .sf__title { margin-top: 20px; }
+}

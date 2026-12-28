@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=32">
+<link rel="stylesheet" href="assets/css/site.css?v=34">
 </head>
 <body class="page-home">
 
@@ -75,37 +75,39 @@
     </div>
   </aside>
 
-  <section class="cases" id="projects" aria-label="Projects">
-    <a class="kf kf--blue" href="cases/doctor-appointments/">
-      <span class="kf__back" aria-hidden="true"></span>
-      <span class="kf__sheets" aria-hidden="true">
-          <span class="kf__sheet kf__sheet--1"><img src="assets/img/folder/mos-persona.webp" width="320" height="400" alt="" loading="lazy"></span>
-          <span class="kf__sheet kf__sheet--2"><img src="assets/img/folder/mos-flow.webp" width="320" height="400" alt="" loading="lazy"></span>
-          <span class="kf__sheet kf__sheet--3"><img src="assets/img/folder/mos-cjm.webp" width="320" height="400" alt="" loading="lazy"></span>
-      </span>
-      <span class="kf__front">
-        <span class="kf__kind">Healthcare</span>
-        <h2 class="kf__title">Simplifying doctor’s appointments</h2>
-        <p class="kf__outcome">Booking a doctor now takes 5 minutes instead of 30–35, and calls to the reception office dropped by 30%</p>
-      </span>
+  <section class="cases stack" id="projects" aria-label="Projects">
+    <a class="sf sf--blue" style="--i:0" href="cases/doctor-appointments/">
+      <div class="sf__inner">
+        <span class="sf__tab" aria-hidden="true">Healthcare</span>
+        <div class="sf__body">
+          <div class="sf__text">
+            <ul class="sf__tags" aria-label="What I did"><li>Research</li><li>Customer journey mapping</li><li>User flows</li><li>User testing</li></ul>
+            <h2 class="sf__title">Simplifying doctor’s appointments</h2>
+            <p class="sf__desc">In 6 months we redesigned how people book a doctor in public clinics through a city services app, and added new features based on what users needed.</p>
+            <ul class="sf__results" aria-label="Results"><li>5 min to book instead of 30–35</li><li>↓ 30% calls to reception</li></ul>
+          </div>
+          <div class="sf__media"><img src="cases/doctor-appointments/img/hero.webp" width="2720" height="1636" alt="Screens of the redesigned medical app: Choose a doctor, Select date and time, and the appointment confirmation" loading="lazy"></div>
+        </div>
+      </div>
     </a>
-    <a class="kf kf--pink" href="cases/savings-goals/">
-      <span class="kf__back" aria-hidden="true"></span>
-      <span class="kf__sheets" aria-hidden="true">
-          <span class="kf__sheet kf__sheet--1"><img src="assets/img/folder/alfa-jtbd.webp" width="320" height="400" alt="" loading="lazy"></span>
-          <span class="kf__sheet kf__sheet--2"><img src="assets/img/folder/alfa-sketch.webp" width="320" height="400" alt="" loading="lazy"></span>
-          <span class="kf__sheet kf__sheet--3"><img src="assets/img/folder/alfa-wireframe.webp" width="320" height="400" alt="" loading="lazy"></span>
-      </span>
-      <span class="kf__front">
-        <span class="kf__kind">FinTech</span>
-        <h2 class="kf__title">Building the skill of saving</h2>
-        <p class="kf__outcome">Savings goals raised the average account balance by 12% and added 132,000 monthly active users</p>
-      </span>
+    <a class="sf sf--pink" style="--i:1" href="cases/savings-goals/">
+      <div class="sf__inner">
+        <span class="sf__tab" aria-hidden="true">FinTech</span>
+        <div class="sf__body">
+          <div class="sf__text">
+            <ul class="sf__tags" aria-label="What I did"><li>Research</li><li>Jobs to be done</li><li>User flows</li><li>User testing</li></ul>
+            <h2 class="sf__title">Building the skill of saving</h2>
+            <p class="sf__desc">We explored how people save money and tested two ideas: savings goals with personal tips, and several goals at once to plan a budget.</p>
+            <ul class="sf__results" aria-label="Results"><li>↑ 12% average balance</li><li>+132,000 monthly active users</li></ul>
+          </div>
+          <div class="sf__media"><img src="cases/savings-goals/img/hero.webp?v=2" width="2720" height="1391" alt="Screens of the banking app with the new Goals feature: home, Goals, a Travel goal card and goal settings" loading="lazy"></div>
+        </div>
+      </div>
     </a>
   </section>
 </main>
 
 
-<script src="assets/js/site.js?v=19" defer></script>
+<script src="assets/js/site.js?v=21" defer></script>
 </body>
 </html>

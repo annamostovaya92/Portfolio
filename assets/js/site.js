@@ -76,3 +76,43 @@
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && header.classList.contains('is-open')) { set(false); btn.focus(); } });
   matchMedia('(min-width: 761px)').addEventListener('change', function (m) { if (m.matches) set(false); });
 })();
+
+// Home: case folders stack while the page scrolls.
+// The next folder slides up tilted and lands straight; the folder it covers sinks back a little and dims.
+(function () {
+  var cards = [].slice.call(document.querySelectorAll('.sf'));
+  if (!cards.length) return;
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  var wide = matchMedia('(min-width: 761px)');
+  var parts = cards.map(function (c) {
+    return { el: c, inner: c.querySelector('.sf__inner'), img: c.querySelector('.sf__media img') };
+  });
+  var queued = false;
+  function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+  function ease(t) { return 1 - Math.pow(1 - t, 3); }
+  function update() {
+    queued = false;
+    var on = wide.matches && !reduce.matches;
+    var vh = window.innerHeight;
+    parts.forEach(function (p, i) {
+      if (!on) { p.inner.style.transform = ''; p.inner.style.filter = ''; p.img.style.translate = ''; return; }
+      var stick = parseFloat(getComputedStyle(p.el).top) || 0;
+      var r = p.el.getBoundingClientRect();
+      var enter = i === 0 ? 0 : clamp((r.top - stick) / (vh * 0.75));
+      var cover = 0;
+      if (parts[i + 1]) {
+        var nr = parts[i + 1].el.getBoundingClientRect();
+        cover = ease(clamp(1 - (nr.top - stick) / r.height));
+      }
+      var scale = 1 - cover * 0.04;
+      p.inner.style.transform = 'translateY(' + (enter * 40).toFixed(1) + 'px) rotate(' + (enter * 2.5).toFixed(2) + 'deg) scale(' + scale.toFixed(4) + ')';
+      p.inner.style.filter = cover > 0.001 ? 'brightness(' + (1 - cover * 0.08).toFixed(3) + ')' : '';
+      p.img.style.translate = '0 ' + (enter * 24 - cover * 16).toFixed(1) + 'px';
+    });
+  }
+  function queue() { if (!queued) { queued = true; requestAnimationFrame(update); } }
+  addEventListener('scroll', queue, { passive: true });
+  addEventListener('resize', queue);
+  reduce.addEventListener && reduce.addEventListener('change', queue);
+  update();
+})();
