@@ -326,11 +326,11 @@ ul.lead li + li { margin-top: 2px; }
 /* ---------- Home: cases as folders ---------- */
 .folder { display: block; border-radius: var(--radius-l); }
 .folder:focus-visible { outline: 3px solid var(--accent); outline-offset: 6px; }
-.folder__case { position: relative; padding-top: 30px; }
+.folder__case { position: relative; }
 /* Tab on the top-left, joined to the body with a soft curve */
 .folder__tab { position: absolute; top: 0; left: 0; width: 44%; height: 31px; background: var(--surface); border-radius: 22px 22px 0 0; z-index: 2; }
 .folder__tab::after { content: ""; position: absolute; right: -28px; bottom: 0; width: 30px; height: 30px; background: radial-gradient(circle at 100% 0, transparent 29px, var(--surface) 30px); }
-.folder__body { position: relative; z-index: 2; background: var(--surface); border-radius: 0 var(--radius-l) var(--radius-l) var(--radius-l); padding: 20px 20px 20px; overflow: hidden; transition: transform .45s cubic-bezier(.19,1,.22,1); }
+.folder__body { position: relative; z-index: 2; background: var(--surface); border-radius: 0 var(--radius-l) var(--radius-l) var(--radius-l); padding: 20px 20px 20px; overflow: hidden; }
 .folder__label { font-size: 18px; line-height: 24px; color: var(--ink); margin-bottom: 16px; }
 .folder__label span { color: #8a8a90; }
 .folder__preview { aspect-ratio: 5 / 4; border-radius: var(--radius-m); overflow: hidden; display: flex; align-items: flex-end; }
@@ -338,19 +338,29 @@ ul.lead li + li { margin-top: 2px; }
 .folder__preview--pink { background: var(--pink); }
 .folder__preview img { width: 100%; height: 86%; object-fit: cover; object-position: 50% 0; }
 .folder__view { margin-top: 20px; display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 20px; border-radius: 40px; background: var(--ink); color: #fff; font-size: 17px; font-weight: 500; transition: background-color .2s ease; }
-/* Paper sheets that slide out of the folder on hover */
-.folder__sheet { position: absolute; z-index: 1; top: 30px; left: 6%; right: 6%; height: 60%; border-radius: var(--radius-m); background: #fff; border: 1px solid var(--line); box-shadow: 0 2px 8px rgba(0,0,0,.04); transition: transform .45s cubic-bezier(.19,1,.22,1); }
-.folder__sheet--2 { left: 10%; right: 3%; background: #fbfbfc; }
-.folder:hover .folder__sheet--1, .folder:focus-visible .folder__sheet--1 { transform: translateY(-26px) rotate(-2deg); }
-.folder:hover .folder__sheet--2, .folder:focus-visible .folder__sheet--2 { transform: translateY(-16px) rotate(2.5deg); }
 .folder:hover .folder__view { background: var(--accent); }
 .folder .case-card__title { margin-top: 20px; }
 .folder .case-card__outcome { max-width: 560px; }
-@media (prefers-reduced-motion: reduce) { .folder__sheet, .folder__body { transition: none; } }
 /* Same height folders, View buttons on one line */
 .folder { display: flex; flex-direction: column; }
 .folder__case { flex: 1; display: flex; flex-direction: column; }
+.folder__front { position: relative; z-index: 2; flex: 1; display: flex; flex-direction: column; padding-top: 30px; transform-origin: 50% 100%; transition: transform 300ms var(--ease-out); }
 .folder__body { flex: 1; display: flex; flex-direction: column; align-items: flex-start; padding: 24px; }
 .folder__preview { align-self: stretch; }
 .folder__view { margin-top: auto; }
 .folder .case-card__outcome { margin-bottom: 24px; }
+
+/* Hover: two darker folders of the same shape rise behind, the front one tilts left */
+.folder { --ease-out: cubic-bezier(0.23, 1, 0.32, 1); }
+.folder__back { --c: #ededf1; position: absolute; z-index: 1; top: 30px; right: 0; bottom: 0; left: 0; background: var(--c); border-radius: 0 var(--radius-l) var(--radius-l) var(--radius-l); transform-origin: 50% 100%; transition: transform 300ms var(--ease-out); }
+.folder__back--2 { --c: #e4e4e9; z-index: 0; }
+.folder__back::before { content: ""; position: absolute; left: 0; top: -30px; width: 44%; height: 31px; background: var(--c); border-radius: 22px 22px 0 0; }
+.folder__back::after { content: ""; position: absolute; top: -30px; left: calc(44% - 2px); width: 30px; height: 30px; background: radial-gradient(circle at 100% 0, transparent 29px, var(--c) 30px); }
+@media (hover: hover) and (pointer: fine) {
+  .folder:hover .folder__front { transform: rotate(-1deg); }
+  .folder:hover .folder__back--1 { transform: translate(6px, -9px) rotate(-0.5deg); }
+  .folder:hover .folder__back--2 { transform: translate(12px, -18px); }
+}
+.folder:focus-visible .folder__back--1 { transform: translateY(-9px); }
+.folder:focus-visible .folder__back--2 { transform: translateY(-18px); }
+@media (prefers-reduced-motion: reduce) { .folder__front, .folder__back { transition: none; } }
