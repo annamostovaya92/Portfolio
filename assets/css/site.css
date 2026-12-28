@@ -354,11 +354,14 @@ ul.lead li + li { margin-top: 2px; }
 .kf__kind { font-size: 13px; line-height: 16px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--muted-on); }
 .kf__title { margin-top: 10px; font-size: clamp(24px, 1.2vw + 12px, 32px); line-height: 1.1; font-weight: 600; letter-spacing: -0.015em; }
 .kf__outcome { margin-top: 12px; font-size: 16px; line-height: 1.4; color: var(--muted-on); max-width: 520px; }
-/* Hover: sheets lift and fan out a little, the folder tilts slightly */
+/* With a mouse the sheets sit hidden inside the folder and slide out on hover, one after another.
+   On touch screens there is no hover, so the sheets stay visible there. */
 @media (hover: hover) and (pointer: fine) {
-  .kf:hover .kf__sheet--1 { transform: translate(-6px, -14px) rotate(-10deg); }
-  .kf:hover .kf__sheet--2 { transform: translateY(-20px) rotate(1deg); }
-  .kf:hover .kf__sheet--3 { transform: translate(6px, -12px) rotate(9deg); }
+  .kf__sheet { transform: translateY(150px) rotate(0deg); transition: transform 240ms var(--ease-out); }
+  .kf:hover .kf__sheet { transition-duration: 420ms; }
+  .kf:hover .kf__sheet--1 { transform: translate(-6px, -6px) rotate(-8deg); }
+  .kf:hover .kf__sheet--2 { transform: translateY(-12px) rotate(1.5deg); transition-delay: 50ms; }
+  .kf:hover .kf__sheet--3 { transform: translate(6px, -4px) rotate(7deg); transition-delay: 100ms; }
   .kf:hover .kf__front { transform: rotate(-1deg); }
 }
 @media (prefers-reduced-motion: reduce) { .kf__sheet, .kf__front { transition: none; } }
