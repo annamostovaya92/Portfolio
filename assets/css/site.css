@@ -369,3 +369,6 @@ ul.lead li + li { margin-top: 2px; }
 /* Hairline outline around the whole folder shape (tab, curve and body together) */
 .folder { --stroke: #e1e1e6; }
 .folder__front, .folder__back { filter: drop-shadow(1px 0 0 var(--stroke)) drop-shadow(-1px 0 0 var(--stroke)) drop-shadow(0 1px 0 var(--stroke)) drop-shadow(0 -1px 0 var(--stroke)); }
+/* Header avatar is a photo now: no pink backing or padding */
+.brand__avatar { padding: 0; background: #e9e9ed; object-fit: cover; }
+@media (max-width: 760px) { .brand__avatar { padding: 0; } }
