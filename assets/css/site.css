@@ -331,7 +331,7 @@ ul.lead li + li { margin-top: 2px; }
 /* ---------- Home: cases as wide folders that stack on scroll ---------- */
 .cases.stack { display: block; padding-top: 40px; padding-bottom: 64px; }
 /* Room below the last folder so it can slide all the way over the one before it and rest there */
-@media (min-width: 761px) { .cases .sf:last-child { margin-bottom: max(0px, calc(100vh - var(--bar-h) - 20px - 76px - clamp(460px, calc(100vh - var(--bar-h) - 150px), 580px) - 64px)); } }
+@media (min-width: 761px) { .cases .sf:last-child { margin-bottom: max(0px, calc(100vh - var(--bar-h) - 20px - 90px - clamp(460px, calc(100vh - var(--bar-h) - 150px), 580px) - 64px)); } }
 .sf { --tab-w: 168px; --tab-h: 46px; --r: 28px; --top: calc(var(--bar-h) + 20px);
   --bg: #eef3ff; --frame: var(--blue);
   position: sticky; top: var(--top); display: block; padding-top: var(--tab-h); margin-bottom: 32px; }
@@ -415,3 +415,7 @@ ul.lead li + li { margin-top: 2px; }
 /* Keep the first tab's slope clear of the folder's rounded corner */
 .sf__tab { left: calc(var(--slope) + 16px + var(--i, 0) * (var(--tab-w) + var(--slope) - 6px)); }
 @media (max-width: 760px) { .sf__tab { left: calc(var(--slope) + 12px); } }
+/* More room between the tab and the white sheet */
+.sf { --strip: 44px; }
+.sf__sheet { top: calc(var(--strip) * -1 + 20px); }
+@media (max-width: 760px) { .sf { --strip: 36px; } .sf__sheet { top: calc(var(--strip) * -1 + 16px); } }
