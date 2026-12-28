@@ -392,3 +392,6 @@ ul.lead li + li { margin-top: 2px; }
 .sf__body { z-index: 2; border-radius: var(--r); box-shadow: 0 -1px 0 rgba(255,255,255,.7) inset, 0 -6px 14px -8px rgba(20,20,40,.22); }
 @media (max-width: 760px) { .sf { --strip: 24px; --r: 16px; } .sf .sf__body { border-top-left-radius: var(--r); } .sf__tab { padding-left: 16px; } }
 .sf__tab::before { content: none; }
+/* FinTech folder colours taken from Anna's pink folder reference */
+.sf--pink { --bg: #ffdae2; --back: #f9c3d1; --frame: #ffeaf0; }
+.sf--pink .sf__body { background: linear-gradient(180deg, #ffdae2 55%, #fec5d4 100%); }
