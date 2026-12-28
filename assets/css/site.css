@@ -448,3 +448,18 @@ ul.lead li + li { margin-top: 2px; }
 /* Only the visible parts of a folder take clicks, so a tab behind another folder can still be clicked */
 .sf { pointer-events: none; }
 .sf__tab, .sf__back, .sf__sheet, .sf__body { pointer-events: auto; }
+/* Healthcare tab 12px further right (FinTech stays where it was) */
+@media (min-width: 761px) { .sf[style*="--i:0"] .sf__tab { left: calc(var(--slope) + 28px); } }
+/* Hover on a tab behind: it grows upwards instead of moving, so no gap opens under it */
+@media (min-width: 761px) and (hover: hover) and (pointer: fine) {
+  .is-tabs .sf:not(.is-active) .sf__tab { transition: top 200ms var(--ease-out), height 200ms var(--ease-out); }
+  .is-tabs .sf:not(.is-active):hover .sf__tab { transform: none; top: calc((var(--tab-h) + var(--strip)) * -1 + 1px - 4px); height: calc(var(--tab-h) + 4px); }
+}
+/* Intro text and folders 8px lower again; folders rest 8px lower when stacked too */
+@media (min-width: 981px) { .side { padding-top: 40px; } .cases.stack { padding-top: 40px; } }
+.sf { --top: calc(var(--bar-h) + 28px);
+  --body-h: clamp(440px, calc(100vh - var(--bar-h) - 28px - var(--tab-h) - var(--strip) - 40px), 540px); }
+@media (min-width: 761px) {
+  .cases .sf:last-child { margin-bottom: max(32px, calc(100vh - var(--bar-h) - 28px - var(--tab-h) - var(--strip) - var(--body-h))); }
+  .cases.stack.is-tabs { padding-top: 28px; }
+}
