@@ -352,8 +352,8 @@ ul.lead li + li { margin-top: 2px; }
 
 /* Hover: two darker folders of the same shape rise behind, the front one tilts left */
 .folder { --ease-out: cubic-bezier(0.23, 1, 0.32, 1); }
-.folder__back { --c: #ededf1; position: absolute; z-index: 1; top: 30px; right: 0; bottom: 0; left: 0; background: var(--c); border-radius: 0 var(--radius-l) var(--radius-l) var(--radius-l); transform-origin: 50% 100%; transition: transform 300ms var(--ease-out); }
-.folder__back--2 { --c: #e4e4e9; z-index: 0; }
+.folder__back { --c: #efeff2; position: absolute; z-index: 1; top: 30px; right: 0; bottom: 0; left: 0; background: var(--c); border-radius: 0 var(--radius-l) var(--radius-l) var(--radius-l); transform-origin: 50% 100%; transition: transform 300ms var(--ease-out); }
+.folder__back--2 { --c: #e9e9ed; z-index: 0; }
 .folder__back::before { content: ""; position: absolute; left: 0; top: -30px; width: 44%; height: 31px; background: var(--c); border-radius: 22px 22px 0 0; }
 .folder__back::after { content: ""; position: absolute; top: -30px; left: calc(44% - 2px); width: 30px; height: 30px; background: radial-gradient(circle at 100% 0, transparent 29px, var(--c) 30px); }
 @media (hover: hover) and (pointer: fine) {
