@@ -367,4 +367,5 @@ ul.lead li + li { margin-top: 2px; }
 .folder:focus-visible .folder__back--2 { transform: translateY(-18px); }
 @media (prefers-reduced-motion: reduce) { .folder__front, .folder__back { transition: none; } }
 /* Hairline outline around the whole folder shape (tab, curve and body together) */
-.folder__front, .folder__back { filter: drop-shadow(0 0 0.6px rgba(25, 25, 40, .28)) drop-shadow(0 1px 1px rgba(25, 25, 40, .04)); }
+.folder { --stroke: #e1e1e6; }
+.folder__front, .folder__back { filter: drop-shadow(1px 0 0 var(--stroke)) drop-shadow(-1px 0 0 var(--stroke)) drop-shadow(0 1px 0 var(--stroke)) drop-shadow(0 -1px 0 var(--stroke)); }
