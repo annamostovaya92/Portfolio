@@ -419,3 +419,5 @@ ul.lead li + li { margin-top: 2px; }
 .sf { --strip: 44px; }
 .sf__sheet { top: calc(var(--strip) * -1 + 20px); }
 @media (max-width: 760px) { .sf { --strip: 36px; } .sf__sheet { top: calc(var(--strip) * -1 + 16px); } }
+/* Intro text and the first folder sit 8px higher on desktop */
+@media (min-width: 981px) { .side { padding-top: 32px; } .cases.stack { padding-top: 32px; } }
