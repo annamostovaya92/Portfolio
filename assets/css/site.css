@@ -421,3 +421,13 @@ ul.lead li + li { margin-top: 2px; }
 @media (max-width: 760px) { .sf { --strip: 36px; } .sf__sheet { top: calc(var(--strip) * -1 + 16px); } }
 /* Intro text and the first folder sit 8px higher on desktop */
 @media (min-width: 981px) { .side { padding-top: 32px; } .cases.stack { padding-top: 32px; } }
+/* Folder front sized so that the stacked folders, tabs included, fit on a laptop screen (e.g. MacBook Air) */
+.sf { --body-h: clamp(440px, calc(100vh - var(--bar-h) - 20px - var(--tab-h) - var(--strip) - 40px), 540px); }
+.sf__body { height: var(--body-h); padding: 32px 36px; }
+@media (min-width: 761px) {
+  .cases.stack { padding-bottom: 0; }
+  /* Exactly enough room after the last folder for it to rest over the one before; never less than the gap between folders */
+  .cases .sf:last-child { margin-bottom: max(32px, calc(100vh - var(--bar-h) - 20px - var(--tab-h) - var(--strip) - var(--body-h))); }
+}
+@media (max-width: 1180px) { .sf__body { height: auto; } }
+@media (max-width: 760px) { .sf__body { padding: 24px; } }
