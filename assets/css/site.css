@@ -403,3 +403,15 @@ ul.lead li + li { margin-top: 2px; }
 .sf { --tab-w: 160px; }
 .sf__tab { left: calc(var(--i, 0) * (var(--tab-w) + 40px)); }
 .sf { --r: 22px; }
+/* Tabs with a slope on both sides; each next folder's tab overlaps the slope of the one before it */
+.sf { --slope: 46px; }
+.sf__tab { border-radius: 0; left: calc(var(--slope) + var(--i, 0) * (var(--tab-w) + var(--slope) - 6px)); padding-left: 12px; }
+.sf__tab::before { content: ""; position: absolute; top: 0; right: calc(100% - 1px); left: auto; width: var(--slope); height: 100%; border-radius: 0; background: var(--back);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 46 46%27 preserveAspectRatio=%27none%27%3E%3Cpath d=%27M46 0C37 0 33 3 30 10L24 30C20 41 14 46 0 46H46Z%27/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 46 46%27 preserveAspectRatio=%27none%27%3E%3Cpath d=%27M46 0C37 0 33 3 30 10L24 30C20 41 14 46 0 46H46Z%27/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat; }
+.sf[style*="--i:0"] .sf__back, .sf__back { border-top-left-radius: var(--r); }
+@media (max-width: 760px) { .sf__tab { left: var(--slope); } }
+.sf--pink .sf__tab::before, .sf--blue .sf__tab::before { background: var(--back); }
+/* Keep the first tab's slope clear of the folder's rounded corner */
+.sf__tab { left: calc(var(--slope) + 16px + var(--i, 0) * (var(--tab-w) + var(--slope) - 6px)); }
+@media (max-width: 760px) { .sf__tab { left: calc(var(--slope) + 12px); } }
