@@ -431,3 +431,20 @@ ul.lead li + li { margin-top: 2px; }
 }
 @media (max-width: 1180px) { .sf__body { height: auto; } }
 @media (max-width: 760px) { .sf__body { padding: 24px; } }
+/* Tab mode: after the first scroll the folders stay stacked in one place and the tabs switch between them */
+@media (min-width: 761px) {
+  .cases.stack.is-tabs { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; padding-top: 20px; }
+  .is-tabs .sf { grid-area: 1 / 1; position: relative; top: auto; margin: 0 !important; z-index: 1; }
+  .is-tabs .sf.is-active { z-index: 2; }
+  .is-tabs .sf__inner { transition: transform 380ms var(--ease-out), filter 380ms var(--ease-out); }
+  .is-tabs .sf:not(.is-active) .sf__inner { transform: scale(0.96); filter: brightness(0.92); }
+  .is-tabs .sf:not(.is-active) .sf__tab { transition: transform 200ms var(--ease-out); }
+}
+@media (min-width: 761px) and (hover: hover) and (pointer: fine) {
+  .is-tabs .sf:not(.is-active):hover .sf__tab { transform: translateY(-4px); }
+  .is-tabs .sf:not(.is-active):hover .sf__inner { filter: brightness(0.96); }
+}
+@media (prefers-reduced-motion: reduce) { .is-tabs .sf__inner, .is-tabs .sf__tab { transition: none; } }
+/* Only the visible parts of a folder take clicks, so a tab behind another folder can still be clicked */
+.sf { pointer-events: none; }
+.sf__tab, .sf__back, .sf__sheet, .sf__body { pointer-events: auto; }

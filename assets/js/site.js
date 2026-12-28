@@ -92,7 +92,7 @@
   function ease(t) { return 1 - Math.pow(1 - t, 3); }
   function update() {
     queued = false;
-    var on = wide.matches && !reduce.matches;
+    var on = wide.matches && !reduce.matches && !cards[0].parentElement.classList.contains('is-tabs');
     var vh = window.innerHeight;
     parts.forEach(function (p, i) {
       if (!on) { p.inner.style.transform = ''; p.inner.style.filter = ''; p.img.style.translate = ''; return; }
@@ -148,6 +148,7 @@
     })(start);
   }
   addEventListener('wheel', function (e) {
+    if (section.classList.contains('is-tabs')) return;
     if (!wide.matches || reduce.matches || e.ctrlKey || Math.abs(e.deltaY) < Math.abs(e.deltaX)) return;
     // Swallow the tail of a trackpad swipe while gliding and just after
     if (busy || performance.now() < quietUntil) { e.preventDefault(); return; }
@@ -158,4 +159,46 @@
     e.preventDefault();
     glide(next);
   }, { passive: false });
+})();
+
+// Home: once the visitor has scrolled through the folders, they stay stacked and the tabs switch between them.
+(function () {
+  var cards = [].slice.call(document.querySelectorAll('.sf'));
+  if (cards.length < 2) return;
+  var section = cards[0].parentElement;
+  var wide = matchMedia('(min-width: 761px)');
+  var KEY = 'home-folders-tab';
+  function setActive(i) {
+    cards.forEach(function (c, k) { c.classList.toggle('is-active', k === i); c.setAttribute('aria-current', k === i ? 'true' : 'false'); });
+    try { sessionStorage.setItem(KEY, String(i)); } catch (e) {}
+  }
+  function enterTabs(active) {
+    if (section.classList.contains('is-tabs')) return;
+    cards.forEach(function (c) {
+      var inner = c.querySelector('.sf__inner'), img = c.querySelector('.sf__media img');
+      inner.style.transform = ''; inner.style.filter = ''; if (img) img.style.translate = '';
+    });
+    section.classList.add('is-tabs');
+    setActive(active);
+    window.scrollTo(0, 0);
+  }
+  function check() {
+    if (!wide.matches || section.classList.contains('is-tabs')) return;
+    var last = cards[cards.length - 1];
+    var stick = parseFloat(getComputedStyle(last).top) || 0;
+    if (last.getBoundingClientRect().top <= stick + 1) enterTabs(cards.length - 1);
+  }
+  addEventListener('scroll', function () { requestAnimationFrame(check); }, { passive: true });
+  // Coming back to the home page in the same visit: start in tab mode on the folder seen last
+  var saved = null;
+  try { saved = sessionStorage.getItem(KEY); } catch (e) {}
+  if (saved !== null && wide.matches) enterTabs(Math.min(cards.length - 1, parseInt(saved, 10) || 0));
+  // In tab mode a click on a folder behind brings it to the front instead of opening the case
+  cards.forEach(function (c, i) {
+    c.addEventListener('click', function (e) {
+      if (!section.classList.contains('is-tabs') || !wide.matches || c.classList.contains('is-active')) return;
+      e.preventDefault();
+      setActive(i);
+    });
+  });
 })();
