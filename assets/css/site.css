@@ -350,7 +350,7 @@ ul.lead li + li { margin-top: 2px; }
 .folder__body { flex: 1; display: flex; flex-direction: column; align-items: flex-start; padding: 24px; }
 .folder__preview { align-self: stretch; }
 .folder__view { margin-top: auto; }
-.folder .case-card__outcome { margin-bottom: 24px; }
+.folder .case-card__outcome { margin-bottom: 4px; }
 
 /* Hover: two darker folders of the same shape rise behind, the front one tilts left */
 .folder { --ease-out: cubic-bezier(0.23, 1, 0.32, 1); }
