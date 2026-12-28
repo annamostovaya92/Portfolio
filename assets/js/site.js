@@ -116,3 +116,46 @@
   reduce.addEventListener && reduce.addEventListener('change', queue);
   update();
 })();
+
+// Home: one wheel step moves straight to the next folder (or back), with a short eased glide.
+(function () {
+  var cards = [].slice.call(document.querySelectorAll('.sf'));
+  if (cards.length < 2) return;
+  var section = cards[0].parentElement;
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  var wide = matchMedia('(min-width: 761px)');
+  var busy = false, quietUntil = 0;
+  function targets() {
+    // Scroll positions where each folder rests in its sticky place
+    var stick = parseFloat(getComputedStyle(cards[0]).top) || 0;
+    var y = section.getBoundingClientRect().top + window.scrollY + (parseFloat(getComputedStyle(section).paddingTop) || 0);
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    return cards.map(function (c) {
+      var t = Math.max(0, Math.min(max, Math.round(y - stick)));
+      y += c.offsetHeight + (parseFloat(getComputedStyle(c).marginBottom) || 0);
+      return t;
+    }).map(function (t, i) { return i === 0 ? 0 : t; });
+  }
+  function ease(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+  function glide(to) {
+    var from = window.scrollY, d = to - from, start = performance.now(), dur = 620;
+    busy = true;
+    (function step(now) {
+      var k = Math.min(1, (now - start) / dur);
+      window.scrollTo(0, from + d * ease(k));
+      if (k < 1) requestAnimationFrame(step);
+      else { busy = false; quietUntil = performance.now() + 260; }
+    })(start);
+  }
+  addEventListener('wheel', function (e) {
+    if (!wide.matches || reduce.matches || e.ctrlKey || Math.abs(e.deltaY) < Math.abs(e.deltaX)) return;
+    // Swallow the tail of a trackpad swipe while gliding and just after
+    if (busy || performance.now() < quietUntil) { e.preventDefault(); return; }
+    var t = targets(), cur = window.scrollY, next = null;
+    if (e.deltaY > 0) { for (var i = 0; i < t.length; i++) if (t[i] > cur + 2) { next = t[i]; break; } }
+    else if (e.deltaY < 0) { for (var j = t.length - 1; j >= 0; j--) if (t[j] < cur - 2) { next = t[j]; break; } }
+    if (next === null) return;
+    e.preventDefault();
+    glide(next);
+  }, { passive: false });
+})();
