@@ -463,3 +463,11 @@ ul.lead li + li { margin-top: 2px; }
   .cases .sf:last-child { margin-bottom: max(32px, calc(100vh - var(--bar-h) - 28px - var(--tab-h) - var(--strip) - var(--body-h))); }
   .cases.stack.is-tabs { padding-top: 28px; }
 }
+/* Hover: the picture stays still, the white sheet peeks up out of the folder a little */
+@media (hover: hover) and (pointer: fine) {
+  .sf:hover .sf__media img { transform: none; }
+  .sf__sheet { transition: transform 280ms var(--ease-out); }
+  .sf__body:hover ~ .sf__sheet, .sf:hover .sf__sheet { transform: translateY(-12px); }
+  .is-tabs .sf:not(.is-active):hover .sf__sheet { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .sf__sheet { transition: none; } }
