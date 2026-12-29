@@ -471,3 +471,9 @@ ul.lead li + li { margin-top: 2px; }
   .is-tabs .sf:not(.is-active):hover .sf__sheet { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .sf__sheet { transition: none; } }
+/* Hover: only the right edge of the sheet lifts, as if someone tugged its corner */
+@media (hover: hover) and (pointer: fine) {
+  .sf__sheet { transform-origin: 0 100%; }
+  .sf__body:hover ~ .sf__sheet, .sf:hover .sf__sheet { transform: rotate(-1deg); }
+  .is-tabs .sf:not(.is-active):hover .sf__sheet { transform: none; }
+}
