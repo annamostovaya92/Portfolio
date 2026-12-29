@@ -161,16 +161,14 @@
   }, { passive: false });
 })();
 
-// Home: once the visitor has scrolled through the folders, they stay stacked and the tabs switch between them.
+// Home: once the visitor has scrolled through the folders, they stay stacked and the tabs switch between them (until the next visit).
 (function () {
   var cards = [].slice.call(document.querySelectorAll('.sf'));
   if (cards.length < 2) return;
   var section = cards[0].parentElement;
   var wide = matchMedia('(min-width: 761px)');
-  var KEY = 'home-folders-tab';
   function setActive(i) {
     cards.forEach(function (c, k) { c.classList.toggle('is-active', k === i); c.setAttribute('aria-current', k === i ? 'true' : 'false'); });
-    try { sessionStorage.setItem(KEY, String(i)); } catch (e) {}
   }
   function enterTabs(active) {
     if (section.classList.contains('is-tabs')) return;
@@ -189,10 +187,14 @@
     if (last.getBoundingClientRect().top <= stick + 1) enterTabs(cards.length - 1);
   }
   addEventListener('scroll', function () { requestAnimationFrame(check); }, { passive: true });
-  // Coming back to the home page in the same visit: start in tab mode on the folder seen last
-  var saved = null;
-  try { saved = sessionStorage.getItem(KEY); } catch (e) {}
-  if (saved !== null && wide.matches) enterTabs(Math.min(cards.length - 1, parseInt(saved, 10) || 0));
+  // Every visit starts with the scroll again, also when the browser restores the page from its back/forward cache
+  addEventListener('pageshow', function (e) {
+    if (!e.persisted || !section.classList.contains('is-tabs')) return;
+    section.classList.remove('is-tabs');
+    cards.forEach(function (c) { c.classList.remove('is-active'); c.removeAttribute('aria-current'); });
+    window.scrollTo(0, 0);
+    dispatchEvent(new Event('scroll'));
+  });
   // In tab mode a click on a folder behind brings it to the front instead of opening the case
   cards.forEach(function (c, i) {
     c.addEventListener('click', function (e) {
