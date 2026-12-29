@@ -477,3 +477,13 @@ ul.lead li + li { margin-top: 2px; }
   .sf__body:hover ~ .sf__sheet, .sf:hover .sf__sheet { transform: rotate(-1deg); }
   .is-tabs .sf:not(.is-active):hover .sf__sheet { transform: none; }
 }
+/* The lifted corner sticks out above the folder's back wall */
+@media (hover: hover) and (pointer: fine) {
+  .sf__body:hover ~ .sf__sheet, .sf:hover .sf__sheet { transform: rotate(-2.6deg); }
+  .is-tabs .sf:not(.is-active):hover .sf__sheet { transform: none; }
+}
+@media (hover: hover) and (pointer: fine) {
+  .sf__sheet { transition: transform 280ms var(--ease-out), box-shadow 280ms var(--ease-out); }
+  .sf__body:hover ~ .sf__sheet, .sf:hover .sf__sheet { transform: rotate(-3deg); box-shadow: 0 1px 2px rgba(20,20,40,.10), 0 -2px 10px rgba(20,20,40,.10); }
+  .is-tabs .sf:not(.is-active):hover .sf__sheet { transform: none; box-shadow: 0 1px 2px rgba(20,20,40,.10); }
+}
